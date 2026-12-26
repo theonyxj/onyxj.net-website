@@ -7,6 +7,20 @@
 <meta name="description" content="Contact OnyxJ for business inquiries, collabs and questions.">
 
 <title>OnyxJ | Contact</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://onyxj.net/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnyxJ">
+<meta property="og:title" content="OnyxJ | Contact">
+<meta property="og:description" content="Contact OnyxJ for business inquiries, collabs and questions.">
+<meta property="og:url" content="https://onyxj.net/contact.html">
+<meta property="og:image" content="https://onyxj.net/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OnyxJ armored knight mascot with the OnyxJ logo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -81,7 +95,9 @@ dialog#menu .social-icon svg{width:24px;height:24px}
 .menu-close svg{width:20px;height:20px}
 @media(min-width:901px){dialog#menu{display:none !important}}
 @media(max-width:900px){
-  .header-nav,.header-right{display:none}
+  .header-nav,.header-right .social-row{display:none}
+  .header-right{margin-left:auto}
+  .site-header{gap:12px}
   .hamburger-btn{display:flex}
   .site-header{height:68px}
   .brand img{height:50px}
@@ -181,6 +197,12 @@ main{flex:1;min-width:0}
 .contact-form textarea{min-height:180px;resize:vertical}
 .contact-form .btn{justify-self:start}
 .contact-form .hp{position:absolute;left:-9999px}
+.field-error{display:none;margin-top:8px;color:#ffb4b4;font-size:14px;font-weight:600}
+.contact-form input:user-invalid,.contact-form textarea:user-invalid{border-color:#ff8f8f}
+.contact-form input:user-invalid~.field-error,.contact-form textarea:user-invalid~.field-error{display:block}
+.contact-form .touched:invalid{border-color:#ff8f8f}
+.contact-form .touched:invalid~.field-error{display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 footer{margin-top:auto;border-top:1px solid var(--line);padding:26px var(--gutter);color:var(--faint);font-size:14px;text-align:center}
 
@@ -205,12 +227,12 @@ footer{margin-top:auto;border-top:1px solid var(--line);padding:26px var(--gutte
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <a href="index.html" class="brand"><img src="emblem1.png" width="600" height="298" alt="OnyxJ, home"></a>
+  <a href="index.html" class="brand"><img src="emblem1.webp" width="320" height="159" alt="OnyxJ, home"></a>
   <nav class="header-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="schedule.html">Stream Schedule</a>
       <a href="events.html">Special Events</a>
-      <a href="shop.html">Shop</a>
+      <a href="https://store.onyxj.net">Store</a>
       <a href="contact.html" aria-current="page">Contact</a>
   </nav>
   <div class="header-right">
@@ -226,12 +248,12 @@ footer{margin-top:auto;border-top:1px solid var(--line);padding:26px var(--gutte
 
 <dialog id="menu" aria-label="Menu">
   <button type="button" class="menu-close" command="close" commandfor="menu" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <img class="menu-logo" src="emblem1.png" width="600" height="298" alt="OnyxJ">
+  <img class="menu-logo" fetchpriority="low" src="emblem1.webp" width="320" height="159" alt="OnyxJ">
   <nav aria-label="Main">
     <a href="index.html">Home</a>
       <a href="schedule.html">Stream Schedule</a>
       <a href="events.html">Special Events</a>
-      <a href="shop.html">Shop</a>
+      <a href="https://store.onyxj.net">Store</a>
       <a href="contact.html" aria-current="page">Contact</a>
   </nav>
   <div class="social-row">
@@ -252,9 +274,10 @@ footer{margin-top:auto;border-top:1px solid var(--line);padding:26px var(--gutte
       <form class="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="subject" value="New message from onyxj.net" data-remove-prefix>
         <p class="hp" aria-hidden="true"><label>Leave this field empty: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
-        <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required></div>
-        <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+        <div><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required><p class="field-error" id="name-error">Enter your name.</p></div>
+        <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required><p class="field-error" id="email-error">Enter your email address, like name@example.com.</p></div>
+        <div><label for="message">Message</label><textarea id="message" name="message" required></textarea><p class="field-error" id="message-error">Write a message before sending.</p></div>
+        <p class="sr-only" id="form-status" aria-live="polite"></p>
         <button class="btn" type="submit">Send Message</button>
       </form>
     </div>
@@ -286,15 +309,55 @@ if (menu) {
 
 /* Live status: the GitHub Actions workflow writes status.json to the "status" branch of the repo
    (not to the deployed branch, so status changes never trigger a Netlify deploy). */
-fetch('https://raw.githubusercontent.com/theonyxj/onyxj.net-website/status/status.json?_=' + Date.now(), { cache: 'no-store' })
-  .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
-  .then(function (data) {
-    document.querySelectorAll('.live-badge').forEach(function (badge) {
-      badge.classList.toggle('is-live', !!data.live);
-      badge.querySelector('.live-text').textContent = data.live ? 'Live Now' : 'Offline';
+function checkLive() {
+  fetch('https://raw.githubusercontent.com/theonyxj/onyxj.net-website/status/status.json?_=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+    .then(function (data) {
+      var label = data.live ? 'Live Now' : 'Offline';
+      document.querySelectorAll('.live-badge').forEach(function (badge) {
+        badge.classList.toggle('is-live', !!data.live);
+        var text = badge.querySelector('.live-text');
+        if (text.textContent !== label) text.textContent = label;
+      });
+    })
+    .catch(function () { /* badge keeps its last state */ });
+}
+checkLive();
+setInterval(function () { if (!document.hidden) checkLive(); }, 180000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) checkLive(); });
+</script>
+<script>
+/* Field errors appear only after the visitor has used a field or tried to send. */
+(function () {
+  var form = document.querySelector('.contact-form');
+  if (!form) return;
+  var status = document.getElementById('form-status');
+  var native = window.CSS && CSS.supports && CSS.supports('selector(:user-invalid)');
+  form.querySelectorAll('input[required], textarea[required]').forEach(function (field) {
+    var error = document.getElementById(field.id + '-error');
+    var dirty = false;
+    function shown() { return field.matches(native ? ':user-invalid' : '.touched:invalid'); }
+    function sync() {
+      var bad = shown();
+      field.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) field.setAttribute('aria-describedby', error.id);
+      else field.removeAttribute('aria-describedby');
+    }
+    field.setAttribute('aria-invalid', 'false');
+    field.addEventListener('input', function () { dirty = true; sync(); });
+    field.addEventListener('blur', function () {
+      if (!native && dirty) field.classList.add('touched');
+      requestAnimationFrame(function () {
+        sync();
+        if (shown()) status.textContent = error.textContent;
+      });
     });
-  })
-  .catch(function () { /* badge stays "Offline" */ });
+    field.addEventListener('invalid', function () {
+      if (!native) field.classList.add('touched');
+      requestAnimationFrame(sync);
+    });
+  });
+})();
 </script>
 </body>
 </html>
